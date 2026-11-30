@@ -346,6 +346,21 @@ body.contact-page .site-topbar {
   }
 }
 
+@media (max-width: 767.98px) {
+  .contacts-stage {
+    grid-template-columns: 1fr;
+    padding: 3.25rem 1rem 3.75rem;
+  }
+
+  .contacts-model,
+  .contacts-model model-viewer {
+    display: none !important;
+    height: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
 @media (max-width: 575.98px) {
   .contacts-stage {
     padding-left: 1rem;

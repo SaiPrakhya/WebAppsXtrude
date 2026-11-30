@@ -53,9 +53,19 @@ body.services-page .site-footer {
   border-top-color: #000000;
 }
 
+body.courses-page .site-footer {
+  background-color: #000000;
+  border-top-color: #ffffff;
+}
+
 body.services-page .site-footer-nav a,
 body.services-page .site-footer-nav a:hover {
   color: #01204e;
+}
+
+body.courses-page .site-footer-nav a,
+body.courses-page .site-footer-nav a:hover {
+  color: #ffffff;
 }
 
 .site-footer-copy {
@@ -69,12 +79,27 @@ body.services-page .site-footer-nav a:hover {
 }
 
 body.about-page .site-footer-copy,
-body.our-work-page .site-footer-copy {
+body.our-work-page .site-footer-copy,
+body.courses-page .site-footer-copy {
   color: #ffffff;
 }
 
 body.services-page .site-footer-copy {
   color: #01204e;
+}
+
+@media (max-width: 767.98px) {
+  .site-footer {
+    padding: 1.25rem 1rem;
+  }
+
+  .site-footer-nav {
+    gap: 0.85rem 1.2rem;
+  }
+
+  .site-footer-nav a {
+    font-size: 0.95rem;
+  }
 }
 
 @media (max-width: 575.98px) {

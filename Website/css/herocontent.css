@@ -84,6 +84,26 @@ body.home-page footer.site-footer {
   padding: 1.5rem 2.5rem 0.75rem;
 }
 
+@media (max-width: 767.98px) {
+  body.home-page .hero-model-backdrop,
+  body.home-page .hero-benchy {
+    display: none !important;
+  }
+
+  body.home-page .hero-container {
+    padding: 0;
+  }
+
+  body.home-page .heroTagline {
+    width: min(100%, calc(100vw - 2rem));
+    max-width: calc(100% - 1.5rem);
+    padding: 0 0.15rem;
+    font-size: clamp(1.65rem, 8.4vw, 2.4rem);
+    line-height: 1.2;
+    white-space: normal;
+  }
+}
+
 @media (max-width: 575.98px) {
   body.home-page footer.site-footer {
     padding: 1.35rem 1rem 0.75rem;

@@ -401,6 +401,18 @@ a.work-card {
   pointer-events: none;
 }
 
+.work-card-frame img.is-vidyut-thumb {
+  object-position: 78% 38%;
+}
+
+.work-card-frame img.is-watercan-thumb {
+  object-position: 50% 42%;
+}
+
+.work-card-frame img.is-watercan-thumb {
+  object-position: 50% 42%;
+}
+
 .work-card-bar {
   display: flex;
   align-items: center;
@@ -839,10 +851,45 @@ a.work-card {
   margin-left: 8%;
 }
 
+.case-study-scatter.is-boards {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: clamp(5.75rem, 12vh, 10rem);
+}
+
+.case-study-scatter.is-boards .scatter-item {
+  position: relative;
+  top: auto;
+  left: auto;
+  right: auto;
+}
+
+.case-study-scatter.is-boards .scatter-item-1 {
+  align-self: flex-start;
+  width: 88%;
+}
+
+.case-study-scatter.is-boards .scatter-item-2 {
+  align-self: flex-end;
+  width: 84%;
+}
+
+.case-study-scatter.is-boards .scatter-item-3 {
+  align-self: flex-start;
+  width: 90%;
+}
+
+.case-study-scatter.is-boards .scatter-item-4 {
+  align-self: flex-end;
+  width: 78%;
+}
+
 @media (max-width: 800px) {
   .case-study-scatter,
   .case-study-scatter.is-perfume,
   .case-study-scatter.is-stagger,
+  .case-study-scatter.is-boards,
   .case-study-scatter.is-vivo {
     display: flex;
     flex-direction: column;
@@ -880,9 +927,19 @@ a.work-card {
   }
 
   .scatter-item-4,
-  .case-study-scatter.is-perfume .scatter-item-4 {
+  .case-study-scatter.is-perfume .scatter-item-4,
+  .case-study-scatter.is-boards .scatter-item-1,
+  .case-study-scatter.is-boards .scatter-item-2,
+  .case-study-scatter.is-boards .scatter-item-3,
+  .case-study-scatter.is-boards .scatter-item-4 {
     align-self: flex-end;
     width: 86%;
+  }
+
+  .case-study-scatter.is-boards .scatter-item-1,
+  .case-study-scatter.is-boards .scatter-item-3 {
+    align-self: flex-start;
+    width: 92%;
   }
 
   .case-study-scatter.is-vivo .scatter-item-1,
@@ -925,6 +982,26 @@ a.work-card {
 
   .scatter-note {
     max-width: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .our-work-page .site-top-nav::after,
+  .our-work-page .site-top-nav-links {
+    width: min(22rem, calc(100vw - 1.25rem));
+  }
+
+  .our-work-page .site-top-nav-links-inner {
+    padding: 1.75rem 1.35rem 1.5rem;
+  }
+
+  .work-card-bar {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .work-card-kicker {
+    white-space: normal;
   }
 }
 

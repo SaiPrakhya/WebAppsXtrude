@@ -327,40 +327,89 @@ document.addEventListener("DOMContentLoaded", function () {
 
       typed.textContent = "";
       let index = 0;
+      if (stage) {
+        stage.classList.add("is-typed");
+      }
 
       function step() {
         if (index < fullText.length) {
           typed.textContent = fullText.slice(0, index + 1);
           index += 1;
-          typeTimer = window.setTimeout(step, 56);
+          typeTimer = window.setTimeout(step, 22);
         } else {
-          typeTimer = window.setTimeout(finish, 280);
+          typeTimer = window.setTimeout(finish, 80);
         }
       }
 
-      typeTimer = window.setTimeout(step, 280);
+      typeTimer = window.setTimeout(step, 60);
     }
 
-    if (startMode === "view" && "IntersectionObserver" in window) {
+    start();
+  }
+
+  setupTypeTitle(document.querySelector("body.about-page .what-we-do-title"), "load");
+
+  (function setupCloseReveal() {
+    const stage = document.querySelector("body.about-page .experience-close");
+    const title = stage && stage.querySelector(".experience-close-title");
+    if (!stage || !title) {
+      return;
+    }
+
+    const typed = title.querySelector(".what-we-do-typed");
+    const fullText = title.getAttribute("data-type-text") || "";
+    let revealed = false;
+
+    function reveal() {
+      if (revealed) {
+        return;
+      }
+      revealed = true;
+      if (typed && fullText) {
+        typed.textContent = fullText;
+      }
+      title.classList.add("is-typed");
+      stage.classList.add("is-typed");
+    }
+
+    function isClose() {
+      return title.getBoundingClientRect().top < window.innerHeight - 24;
+    }
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || isClose()) {
+      reveal();
+      return;
+    }
+
+    if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver(
         function (entries) {
           entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              start();
+            if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+              reveal();
               observer.disconnect();
             }
           });
         },
-        { threshold: 0.35 }
+        { threshold: 0, rootMargin: "120px 0px 120px 0px" }
       );
-      observer.observe(stage || title);
-    } else {
-      start();
+      observer.observe(title);
     }
-  }
 
-  setupTypeTitle(document.querySelector("body.about-page .what-we-do-title"), "load");
-  setupTypeTitle(document.querySelector("body.about-page .experience-close-title"), "view");
+    function onScrollPast() {
+      if (!isClose()) {
+        return;
+      }
+      reveal();
+      window.removeEventListener("scroll", onScrollPast);
+      document.removeEventListener("scroll", onScrollPast);
+      document.documentElement.removeEventListener("scroll", onScrollPast);
+    }
+
+    window.addEventListener("scroll", onScrollPast, { passive: true });
+    document.addEventListener("scroll", onScrollPast, { passive: true });
+    document.documentElement.addEventListener("scroll", onScrollPast, { passive: true });
+  })();
 
   document.querySelectorAll("body.about-page .what-we-do-actions a[href='#the-experience']").forEach(function (link) {
     link.addEventListener("click", function (event) {
@@ -381,3 +430,39 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
 });
+
+(function initPhoneModels() {
+  const phone = window.matchMedia("(max-width: 767.98px)");
+  const viewers = document.querySelectorAll("model-viewer");
+  if (!viewers.length) {
+    return;
+  }
+
+  function apply() {
+    Array.prototype.forEach.call(viewers, function (viewer) {
+      if (!viewer.getAttribute("data-desktop-src")) {
+        viewer.setAttribute(
+          "data-desktop-src",
+          viewer.getAttribute("src") || ""
+        );
+      }
+      const src = viewer.getAttribute("data-desktop-src");
+      if (phone.matches) {
+        viewer.removeAttribute("src");
+        viewer.setAttribute("hidden", "");
+      } else if (src && viewer.getAttribute("src") !== src) {
+        viewer.setAttribute("src", src);
+        viewer.removeAttribute("hidden");
+      } else if (src) {
+        viewer.removeAttribute("hidden");
+      }
+    });
+  }
+
+  apply();
+  if (phone.addEventListener) {
+    phone.addEventListener("change", apply);
+  } else if (phone.addListener) {
+    phone.addListener(apply);
+  }
+})();

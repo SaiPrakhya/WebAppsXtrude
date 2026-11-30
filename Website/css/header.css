@@ -15,6 +15,10 @@ html:has(body.services-page) {
   background-color: #ffa564;
 }
 
+html:has(body.courses-page) {
+  background-color: #000000;
+}
+
 @view-transition {
   navigation: auto;
 }
@@ -374,6 +378,53 @@ ul {
   }
 }
 
+@media (max-width: 767.98px) {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  .site-topbar {
+    padding-left: 1rem;
+    padding-right: 1rem;
+    gap: 0.65rem;
+  }
+
+  .site-topbar-actions {
+    gap: 0.35rem;
+  }
+
+  .site-topbar-actions > a.learn-more-btn {
+    display: none;
+  }
+
+  .site-logo img,
+  body.home-page .site-logo img {
+    width: min(10.5rem, 58vw);
+  }
+
+  .site-top-nav::after,
+  .site-top-nav-links {
+    width: min(22rem, calc(100vw - 1.25rem));
+  }
+
+  .site-top-nav-links-inner {
+    padding: 1.75rem 1.35rem 1.5rem;
+  }
+
+  .site-top-nav a {
+    font-size: 1.15rem;
+  }
+
+  .site-top-nav-legal a {
+    font-size: 0.88rem;
+  }
+
+  .legal-page .page-main {
+    padding: 3rem 1rem 4.5rem;
+  }
+}
+
 @media (max-width: 575.98px) {
   .site-topbar {
     padding-left: 1rem;
@@ -381,7 +432,7 @@ ul {
   }
 
   .site-logo img {
-    width: min(12rem, 62vw);
+    width: min(10.25rem, 62vw);
   }
 }
 

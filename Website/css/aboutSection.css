@@ -718,6 +718,14 @@ body.about-page .site-top-nav.is-open .site-top-nav-toggle span {
   body.about-page .site-top-nav:focus-within .site-top-nav-toggle span {
     transition: none;
   }
+
+  body.about-page .experience-close-title,
+  body.about-page .experience-close-copy,
+  body.about-page .solve-flow {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 body.about-page .page-main {
@@ -752,6 +760,21 @@ body.about-page .experience-close {
   color: #ffffff;
 }
 
+body.about-page .experience-close-title {
+  opacity: 0;
+  transform: translateY(0.35rem);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+body.about-page .experience-close-title.is-typed {
+  opacity: 1;
+  transform: none;
+}
+
+body.about-page .experience-close-title .what-we-do-caret {
+  display: none;
+}
+
 body.about-page .experience-close-copy {
   margin: 0;
   max-width: 40rem;
@@ -764,7 +787,7 @@ body.about-page .experience-close-copy {
   color: #d4d4d4;
   opacity: 0;
   transform: translateY(0.45rem);
-  transition: opacity 0.55s ease, transform 0.55s ease;
+  transition: opacity 0.45s ease, transform 0.45s ease;
 }
 
 body.about-page .experience-close.is-typed .experience-close-copy {
@@ -819,11 +842,11 @@ body.about-page .experience-close-copy-stack.is-close-cta .learn-more-btn.is-inl
 }
 
 body.about-page .experience-close-copy-stack.is-close-cta .experience-close-copy:nth-child(1) {
-  transition-delay: 0.28s;
+  transition-delay: 0.08s;
 }
 
 body.about-page .experience-close-copy-stack.is-close-cta .experience-close-copy:nth-child(2) {
-  transition-delay: 0.46s;
+  transition-delay: 0.16s;
 }
 
 body.about-page .experience-close-mark {
@@ -850,7 +873,7 @@ body.about-page .solve-flow {
   align-self: center;
   opacity: 0;
   transform: translateY(0.45rem);
-  transition: opacity 0.55s ease 0.12s, transform 0.55s ease 0.12s;
+  transition: opacity 0.45s ease 0.08s, transform 0.45s ease 0.08s;
 }
 
 body.about-page .solve-flow.is-xtrude {
@@ -1593,6 +1616,71 @@ body.about-page .experience-flow-arrow marker path {
 
   body.about-page .the-experience-story > .experience-flow-arrow.is-down {
     display: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  body.about-page .site-top-nav::after,
+  body.about-page .site-top-nav-links {
+    width: min(22rem, calc(100vw - 1.25rem));
+  }
+
+  body.about-page .site-top-nav-links-inner {
+    padding: 1.75rem 1.35rem 1.5rem;
+  }
+
+  body.about-page .what-we-do-stage,
+  body.about-page .experience-close {
+    padding: 3.25rem 1rem 3.75rem;
+  }
+
+  body.about-page .the-experience,
+  body.about-page .xtrude-experience {
+    padding: 3.1rem 1rem 3.5rem;
+  }
+
+  body.about-page .experience-shot,
+  body.about-page .experience-flow-arrow {
+    display: none !important;
+  }
+
+  body.about-page .experience-level {
+    display: flex;
+    flex-direction: column;
+    grid-template-columns: none;
+    grid-template-rows: none;
+    row-gap: 0;
+    gap: 0.9rem;
+  }
+
+  body.about-page .experience-panel-copy.is-a,
+  body.about-page .experience-panel-copy.is-b {
+    grid-column: auto;
+    grid-row: auto;
+    width: 100%;
+  }
+
+  body.about-page .the-experience-story {
+    gap: 1.15rem;
+  }
+
+  body.about-page .xtrude-experience .experience-layer {
+    padding: 1.25rem 1rem 1.4rem;
+  }
+
+  body.about-page .the-experience-title,
+  body.about-page .the-experience .experience-panel-copy,
+  body.about-page .xtrude-experience .experience-panel-copy {
+    font-family: "Inter", sans-serif;
+  }
+
+  body.about-page .the-experience-title {
+    margin-bottom: 1.6rem;
+    font-size: clamp(1.4rem, 6.8vw, 1.85rem);
+  }
+
+  body.about-page .the-experience-subtitle {
+    margin-bottom: 1.6rem;
   }
 }
 
